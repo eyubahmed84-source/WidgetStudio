@@ -3,12 +3,14 @@ workflows:
     name: Widget Studio Android APK
     max_build_duration: 60
     instance_type: mac_mini_m2
+    environment:
+      java: 17
     scripts:
-      - name: Configure Android SDK
-        script: |
-          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/local.properties"
       - name: Build debug APK
         script: |
-          gradle assembleDebug --no-daemon
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          curl -sSLo /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          /tmp/gradle-8.9/bin/gradle assembleDebug --no-daemon
     artifacts:
       - app/build/outputs/apk/debug/app-debug.apk
